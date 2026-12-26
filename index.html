@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0E1B33">
   <title>Cesar Delivery</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
   <header class="topbar">
     <a href="#home" class="brand">
-      <img src="/icons/icon.svg" alt="" width="36" height="36">
+      <img src="./icons/icon.svg" alt="" width="36" height="36">
       <span dir="ltr">CESAR DELIVERY</span>
     </a>
     <div class="top-actions">
@@ -22,7 +22,7 @@
         <option value="fr">Français</option>
         <option value="en">English</option>
       </select>
-      <button id="logout" class="btn ghost" hidden data-i18n="logout"></button>
+      <button id="logout" type="button" class="btn ghost" hidden data-i18n="logout"></button>
     </div>
   </header>
 
@@ -36,8 +36,8 @@
         <h1 data-i18n="heroTitle"></h1>
         <p data-i18n="heroText"></p>
         <div class="hero-actions">
-          <a id="apk" class="btn gold-btn" href="/download/cesar-delivery.apk" download></a>
-          <button id="install" class="btn ghost" hidden data-i18n="install"></button>
+          <a id="apk" class="btn gold-btn" href="./download/cesar-delivery.apk" download></a>
+          <button id="install" type="button" class="btn ghost" hidden data-i18n="install"></button>
         </div>
       </div>
 
@@ -83,13 +83,13 @@
           </label>
 
           <p class="error" id="auth-error" role="alert"></p>
-          <button class="btn primary" data-i18n="continue"></button>
+          <button type="submit" class="btn primary" data-i18n="continue"></button>
         </form>
       </div>
     </section>
 
     <!-- طلب تاكسي أو توصيل -->
-    <section id="view-order" class="view split">
+    <section id="view-order" class="view split" hidden>
       <div id="order-map" class="map" role="region" aria-label="map"></div>
       <form id="order-form" class="card">
         <h2 id="order-title"></h2>
@@ -129,31 +129,35 @@
         </fieldset>
 
         <label class="radio">
-          <input type="checkbox" name="terms" data-i18n="terms">
+          <input type="checkbox" name="terms" required>
+          <span data-i18n="terms"></span>
         </label>
 
         <p class="error" id="order-error" role="alert"></p>
 
-        <button class="btn primary" data-i18n="confirmOrder"></button>
+        <button type="submit" class="btn primary" data-i18n="confirmOrder"></button>
       </form>
     </section>
 
-    <!-- أقسام أخرى مثل الحافلات والتوصيل -->
+    <!-- الحافلات -->
     <section id="view-bus" class="view split" hidden>
       <div id="bus-map" class="map" role="region" aria-label="map"></div>
       <form id="bus-form" class="card">
         <h2 data-i18n="busTitle"></h2>
-        <!-- محتوى خاص بالحافلات -->
       </form>
     </section>
 
+    <!-- التوصيل -->
     <section id="view-delivery" class="view split" hidden>
       <div id="delivery-map" class="map" role="region" aria-label="map"></div>
       <form id="delivery-form" class="card">
         <h2 data-i18n="deliveryTitle"></h2>
-        <!-- محتوى خاص بالتوصيل -->
       </form>
     </section>
   </main>
+
+  <script src="./vendor/leaflet.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
