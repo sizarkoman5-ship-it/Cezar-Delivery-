@@ -1,4 +1,4 @@
-<!<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -12,7 +12,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a href="#home" class="brand"><img src="/icons/icon.svg" alt="" width="36" height="36"><span dir="ltr">CESAR <b>DELIVERY</b></span></a>
+    <a href="#home" class="brand">
+      <img src="/icons/icon.svg" alt="" width="36" height="36">
+      <span dir="ltr">CESAR DELIVERY</span>
+    </a>
     <div class="top-actions">
       <select id="lang" aria-label="Language">
         <option value="ar">العربية</option>
@@ -23,7 +26,7 @@
     </div>
   </header>
 
-  <div id="demo-banner" class="banner" hidden data-i18n="demoBanner"></div>
+  <div id="demo-banner" class="banner" data-i18n="demoBanner"></div>
 
   <main>
     <!-- الرئيسية -->
@@ -33,14 +36,27 @@
         <h1 data-i18n="heroTitle"></h1>
         <p data-i18n="heroText"></p>
         <div class="hero-actions">
-          <a id="apk" class="btn gold-btn" href="/download/cesar-delivery.apk" download hidden data-i18n="downloadApk"></a>
+          <a id="apk" class="btn gold-btn" href="/download/cesar-delivery.apk" download></a>
           <button id="install" class="btn ghost" hidden data-i18n="install"></button>
         </div>
       </div>
+
       <div class="services">
-        <a class="card service" href="#taxi"><span class="ico">🚕</span><b data-i18n="taxi"></b><small data-i18n="taxiHint"></small></a>
-        <a class="card service" href="#bus"><span class="ico">🚌</span><b data-i18n="bus"></b><small data-i18n="busHint"></small></a>
-        <a class="card service" href="#delivery"><span class="ico">📦</span><b data-i18n="delivery"></b><small data-i18n="deliveryHint"></small></a>
+        <a class="card service" href="#taxi">
+          <span class="ico"></span>
+          <b data-i18n="taxiHint"></b>
+          <small data-i18n="taxiInfo"></small>
+        </a>
+        <a class="card service" href="#bus">
+          <span class="ico"></span>
+          <b data-i18n="busHint"></b>
+          <small data-i18n="busInfo"></small>
+        </a>
+        <a class="card service" href="#delivery">
+          <span class="ico"></span>
+          <b data-i18n="deliveryHint"></b>
+          <small data-i18n="deliveryInfo"></small>
+        </a>
       </div>
     </section>
 
@@ -51,10 +67,21 @@
           <button type="button" class="tab active" data-auth="login" data-i18n="login"></button>
           <button type="button" class="tab" data-auth="register" data-i18n="register"></button>
         </div>
+
         <form id="auth-form" novalidate>
-          <label id="name-field" hidden><span data-i18n="name"></span><input name="name" autocomplete="name" maxlength="60"></label>
-          <label><span data-i18n="phone"></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0550000000" dir="ltr" maxlength="10" required></label>
-          <label><span data-i18n="password"></span><input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <label id="name-field">
+            <span data-i18n="name"></span>
+            <input name="name" autocomplete="name" maxlength="60">
+          </label>
+          <label>
+            <span data-i18n="phone"></span>
+            <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0550000000" dir="ltr" minlength="10" maxlength="10" required>
+          </label>
+          <label>
+            <span data-i18n="password"></span>
+            <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+          </label>
+
           <p class="error" id="auth-error" role="alert"></p>
           <button class="btn primary" data-i18n="continue"></button>
         </form>
@@ -62,77 +89,71 @@
     </section>
 
     <!-- طلب تاكسي أو توصيل -->
-    <section id="view-order" class="view split" hidden>
+    <section id="view-order" class="view split">
       <div id="order-map" class="map" role="region" aria-label="map"></div>
       <form id="order-form" class="card">
         <h2 id="order-title"></h2>
         <div id="points"></div>
+
         <button type="button" id="add-point" class="btn dashed" data-i18n="addStop"></button>
-        <label><span data-i18n="note"></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+
+        <label>
+          <span data-i18n="note"></span>
+          <textarea name="note" rows="2" maxlength="300"></textarea>
+        </label>
+
         <dl class="quote">
-          <div><dt data-i18n="distance"></dt><dd id="q-distance">-</dd></div>
-          <div><dt data-i18n="duration"></dt><dd id="q-time">-</dd></div>
-          <div class="total"><dt data-i18n="price"></dt><dd id="q-price">-</dd></div>
+          <div><dt data-i18n="distance"></dt><dd id="q-distance"></dd></div>
+          <div><dt data-i18n="duration"></dt><dd id="q-time"></dd></div>
+          <div class="total"><dt data-i18n="price"></dt><dd id="q-price"></dd></div>
         </dl>
+
         <fieldset>
           <legend data-i18n="payment"></legend>
-          <label class="radio"><input type="radio" name="payment" value="cash" checked><span data-i18n="cash"></span></label>
-          <label class="radio" id="cib-option"><input type="radio" name="payment" value="cib"><span data-i18n="cib"></span></label>
-          <label class="radio"><input type="radio" name="payment" value="baridimob"><span>BaridiMob</span></label>
-          <label class="radio"><input type="radio" name="payment" value="ccp"><span>CCP</span></label>
+          <label class="radio">
+            <input type="radio" name="payment" value="cash" checked>
+            <span data-i18n="cash"></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payment" value="cib">
+            <span data-i18n="cib"></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payment" value="baridimob">
+            <span data-i18n="baridimob"></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payment" value="ccp">
+            <span data-i18n="ccp"></span>
+          </label>
         </fieldset>
-        <label class="radio" id="terms" hidden><input type="checkbox" name="terms"><span data-i18n="terms"></span></label>
+
+        <label class="radio">
+          <input type="checkbox" name="terms" data-i18n="terms">
+        </label>
+
         <p class="error" id="order-error" role="alert"></p>
+
         <button class="btn primary" data-i18n="confirmOrder"></button>
       </form>
     </section>
 
-    <!-- الحافلات -->
+    <!-- أقسام أخرى مثل الحافلات والتوصيل -->
     <section id="view-bus" class="view split" hidden>
       <div id="bus-map" class="map" role="region" aria-label="map"></div>
-      <div class="card">
-        <h2 data-i18n="bus"></h2>
-        <label><span data-i18n="line"></span><select id="line"></select></label>
-        <p id="bus-source" class="badge"></p>
-        <ul id="eta" class="list"></ul>
-        <h3 data-i18n="departures"></h3>
-        <div id="departures" class="chips" dir="ltr"></div>
-      </div>
+      <form id="bus-form" class="card">
+        <h2 data-i18n="busTitle"></h2>
+        <!-- محتوى خاص بالحافلات -->
+      </form>
     </section>
 
-    <!-- الطلبات -->
-    <section id="view-orders" class="view narrow" hidden>
-      <h2 data-i18n="myOrders"></h2>
-      <div id="orders"></div>
+    <section id="view-delivery" class="view split" hidden>
+      <div id="delivery-map" class="map" role="region" aria-label="map"></div>
+      <form id="delivery-form" class="card">
+        <h2 data-i18n="deliveryTitle"></h2>
+        <!-- محتوى خاص بالتوصيل -->
+      </form>
     </section>
   </main>
-
-  <dialog id="pay-dialog">
-    <form method="dialog" id="pay-form">
-      <h3 data-i18n="transferTitle"></h3>
-      <div id="pay-info"></div>
-      <label><span data-i18n="reference"></span><input id="reference" maxlength="40" dir="ltr"></label>
-      <p class="muted" data-i18n="neverShare"></p>
-      <p class="error" id="pay-error" role="alert"></p>
-      <div class="row">
-        <button type="button" class="btn primary" id="send-ref" data-i18n="send"></button>
-        <button class="btn" data-i18n="close"></button>
-      </div>
-    </form>
-  </dialog>
-
-  <nav class="bottom">
-    <a href="#home" data-i18n="home"></a>
-    <a href="#taxi" data-i18n="taxi"></a>
-    <a href="#bus" data-i18n="bus"></a>
-    <a href="#delivery" data-i18n="delivery"></a>
-    <a href="#orders" data-i18n="myOrders"></a>
-  </nav>
-
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/vendor/leaflet.js"></script>
-  <script src="/js/i18n.js"></script>
-  <script src="/js/app.js"></script>
 </body>
 </html>
